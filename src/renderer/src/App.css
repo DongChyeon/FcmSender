@@ -5,6 +5,11 @@
   padding: 0;
 }
 
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 13px;
@@ -14,6 +19,8 @@ body {
 
 .app {
   max-width: 520px;
+  height: 100vh;
+  overflow-y: auto;
   margin: 0 auto;
   padding: 16px;
   display: flex;
@@ -238,6 +245,21 @@ button:disabled {
   background: #a0c4e8;
 }
 
+/* Token textarea */
+.token-textarea {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: 'SF Mono', Menlo, monospace;
+  font-size: 12px;
+  resize: vertical;
+  outline: none;
+}
+.token-textarea:focus {
+  border-color: #4a90e2;
+}
+
 /* Result */
 .result {
   padding: 10px 14px;
@@ -254,6 +276,34 @@ button:disabled {
   background: #fdecea;
   color: #c62828;
   border: 1px solid #ef9a9a;
+}
+.result.partial {
+  background: #fff8e1;
+  color: #795500;
+  border: 1px solid #ffe082;
+}
+.result-summary {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.result-detail {
+  font-size: 11px;
+  margin-top: 4px;
+  opacity: 0.8;
+}
+.result-list {
+  list-style: none;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.result-list li {
+  font-size: 11px;
+  font-family: 'SF Mono', Menlo, monospace;
+}
+.token-preview {
+  opacity: 0.7;
 }
 
 /* Feedback */

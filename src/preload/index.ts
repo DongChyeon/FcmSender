@@ -14,6 +14,7 @@ const api = {
 
   sendFcm: (payload: FcmPayload): Promise<FcmSendResult> =>
     ipcRenderer.invoke('fcm:send', payload),
+  // payload.tokens: string[] — 여러 토큰에 동시 발송
 
   listPresets: (): Promise<Preset[]> =>
     ipcRenderer.invoke('preset:list'),

@@ -1,12 +1,12 @@
 // src/main/firebase.ts
 import admin from 'firebase-admin'
-import { FcmPayload } from '../shared/types'
+import { FcmPayload, FcmSendResult } from '../shared/types'
 
 let currentApp: admin.app.App | null = null
 
-export function buildFcmMessage(payload: FcmPayload): admin.messaging.Message {
-  const message: admin.messaging.Message = {
-    token: payload.token,
+export function buildMulticastMessage(payload: FcmPayload): admin.messaging.MulticastMessage {
+  return {
+    tokens: payload.tokens,
     ...(payload.messageType === 'notification' && payload.notification
       ? { notification: { title: payload.notification.title, body: payload.notification.body } }
       : {}),
@@ -14,7 +14,6 @@ export function buildFcmMessage(payload: FcmPayload): admin.messaging.Message {
       ? { data: payload.data }
       : {}),
   }
-  return message
 }
 
 // serviceAccount: 파일을 직접 읽은 파싱된 JSON 객체를 받는다 (파일 I/O는 호출자가 담당)
@@ -29,10 +28,21 @@ export function initializeFirebaseApp(serviceAccount: Record<string, unknown>): 
   )
 }
 
-export async function sendFcmMessage(payload: FcmPayload): Promise<string> {
+export async function sendFcmMessages(payload: FcmPayload): Promise<FcmSendResult> {
   if (!currentApp) {
     throw new Error('Firebase가 초기화되지 않았습니다. Service Account를 먼저 로드하세요.')
   }
-  const message = buildFcmMessage(payload)
-  return admin.messaging(currentApp).send(message)
+  const message = buildMulticastMessage(payload)
+  const response = await admin.messaging(currentApp).sendEachForMulticast(message)
+  const results = response.responses.map((res, i) => ({
+    token: payload.tokens[i],
+    success: res.success,
+    messageId: res.messageId ?? undefined,
+    error: res.error?.message ?? undefined,
+  }))
+  return {
+    results,
+    successCount: response.successCount,
+    failureCount: response.failureCount,
+  }
 }

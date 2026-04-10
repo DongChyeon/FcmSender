@@ -10,7 +10,7 @@ export interface Preset {
 }
 
 export interface FcmPayload {
-  token: string
+  tokens: string[]
   messageType: MessageType
   notification?: { title: string; body: string }
   data?: Record<string, string>
@@ -22,8 +22,15 @@ export interface ServiceAccountLoadResult {
   error?: string
 }
 
-export interface FcmSendResult {
+export interface TokenSendResult {
+  token: string
   success: boolean
   messageId?: string
   error?: string
+}
+
+export interface FcmSendResult {
+  results: TokenSendResult[]
+  successCount: number
+  failureCount: number
 }

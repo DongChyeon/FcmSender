@@ -1,6 +1,10 @@
 // src/renderer/src/App.tsx
 import { useState, useEffect } from 'react'
 import { MessageType, Preset, FcmSendResult } from '../../shared/types'
+
+function parseTokens(text: string): string[] {
+  return text.split('\n').map((t) => t.trim()).filter(Boolean)
+}
 import { ServiceAccountPanel } from './components/ServiceAccountPanel'
 import { TokenInput } from './components/TokenInput'
 import { MessageTypeSelector } from './components/MessageTypeSelector'
@@ -16,7 +20,7 @@ export default function App() {
   const [serviceAccountProjectId, setServiceAccountProjectId] = useState<string | null>(null)
   const [serviceAccountError, setServiceAccountError] = useState<string | null>(null)
 
-  const [token, setToken] = useState('')
+  const [tokensText, setTokensText] = useState('')
   const [messageType, setMessageType] = useState<MessageType>('notification')
   const [notificationTitle, setNotificationTitle] = useState('')
   const [notificationBody, setNotificationBody] = useState('')
@@ -53,17 +57,19 @@ export default function App() {
     setResult(null)
   }
 
+  const tokens = parseTokens(tokensText)
+
   const canSend =
     !!serviceAccountPath &&
     !serviceAccountError &&
-    token.trim().length > 0 &&
+    tokens.length > 0 &&
     !jsonHasError
 
   const handleSend = async () => {
     setSending(true)
     setResult(null)
     const res = await window.api.sendFcm({
-      token: token.trim(),
+      tokens,
       messageType,
       ...(messageType === 'notification' && (notificationTitle || notificationBody)
         ? { notification: { title: notificationTitle, body: notificationBody } }
@@ -89,7 +95,7 @@ export default function App() {
         error={serviceAccountError}
         onLoad={handleLoadServiceAccount}
       />
-      <TokenInput value={token} onChange={setToken} />
+      <TokenInput value={tokensText} onChange={setTokensText} />
       <MessageTypeSelector value={messageType} onChange={setMessageType} />
       {messageType === 'notification' && (
         <section className="panel">

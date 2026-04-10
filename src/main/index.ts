@@ -6,8 +6,10 @@ import { registerAllHandlers } from './ipc/handlers'
 
 function createWindow(): void {
   const mainWindow = new BrowserWindow({
-    width: 560,
-    height: 800,
+    width: 580,
+    height: 920,
+    minWidth: 560,
+    minHeight: 800,
     show: false,
     autoHideMenuBar: true,
     webPreferences: {
