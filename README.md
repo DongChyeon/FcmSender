@@ -1,4 +1,6 @@
-# FCM Sender 사용자 가이드
+# FCM Sender
+
+https://github.com/user-attachments/assets/5d1d1ff7-54ce-460e-b0af-a65125bb7286
 
 Firebase Console에서는 커스텀 데이터 페이로드를 포함한 FCM 메시지를 보낼 수 없습니다.
 FCM Sender는 `notification`, `data` 필드를 자유롭게 구성하여 여러 디바이스에 동시에 발송할 수 있는 데스크톱 앱입니다.
