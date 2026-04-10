@@ -17,6 +17,11 @@ export default function App() {
   const [serviceAccountError, setServiceAccountError] = useState<string | null>(null)
 
   const [tokens, setTokens] = useState<string[]>([])
+
+  const handleTokensChange = (newTokens: string[]) => {
+    setTokens(newTokens)
+    window.api.setTokens(newTokens)
+  }
   const [messageType, setMessageType] = useState<MessageType>('notification')
   const [notificationTitle, setNotificationTitle] = useState('')
   const [notificationBody, setNotificationBody] = useState('')
@@ -30,6 +35,7 @@ export default function App() {
     window.api.getSavedServiceAccountPath().then((savedPath) => {
       if (savedPath) handleLoadServiceAccount(savedPath)
     })
+    window.api.getTokens().then(setTokens)
   }, [])
 
   const handleLoadServiceAccount = async (path: string) => {
@@ -89,7 +95,7 @@ export default function App() {
         error={serviceAccountError}
         onLoad={handleLoadServiceAccount}
       />
-      <TokenInput tokens={tokens} onChange={setTokens} />
+      <TokenInput tokens={tokens} onChange={handleTokensChange} />
       <MessageTypeSelector value={messageType} onChange={setMessageType} />
       {messageType === 'notification' && (
         <section className="panel">

@@ -24,6 +24,12 @@ const api = {
 
   deletePreset: (name: string): Promise<{ success: boolean }> =>
     ipcRenderer.invoke('preset:delete', name),
+
+  getTokens: (): Promise<string[]> =>
+    ipcRenderer.invoke('tokens:get'),
+
+  setTokens: (tokens: string[]): Promise<void> =>
+    ipcRenderer.invoke('tokens:set', tokens),
 }
 
 contextBridge.exposeInMainWorld('api', api)
