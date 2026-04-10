@@ -245,19 +245,50 @@ button:disabled {
   background: #a0c4e8;
 }
 
-/* Token textarea */
-.token-textarea {
-  width: 100%;
-  padding: 6px 8px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font-family: 'SF Mono', Menlo, monospace;
-  font-size: 12px;
-  resize: vertical;
-  outline: none;
+/* Token list */
+.token-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
-.token-textarea:focus {
-  border-color: #4a90e2;
+.token-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f7f7f7;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 5px 8px;
+}
+.token-value {
+  flex: 1;
+  font-family: 'SF Mono', Menlo, monospace;
+  font-size: 11px;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.token-remove {
+  flex-shrink: 0;
+  padding: 0 5px;
+  border: none;
+  background: transparent;
+  color: #999;
+  font-size: 15px;
+  cursor: pointer;
+  line-height: 1;
+  border-radius: 3px;
+}
+.token-remove:hover {
+  background: #fee;
+  color: #c0392b;
+}
+.token-add-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
 }
 
 /* Result */

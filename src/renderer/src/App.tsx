@@ -1,10 +1,6 @@
 // src/renderer/src/App.tsx
 import { useState, useEffect } from 'react'
 import { MessageType, Preset, FcmSendResult } from '../../shared/types'
-
-function parseTokens(text: string): string[] {
-  return text.split('\n').map((t) => t.trim()).filter(Boolean)
-}
 import { ServiceAccountPanel } from './components/ServiceAccountPanel'
 import { TokenInput } from './components/TokenInput'
 import { MessageTypeSelector } from './components/MessageTypeSelector'
@@ -20,7 +16,7 @@ export default function App() {
   const [serviceAccountProjectId, setServiceAccountProjectId] = useState<string | null>(null)
   const [serviceAccountError, setServiceAccountError] = useState<string | null>(null)
 
-  const [tokensText, setTokensText] = useState('')
+  const [tokens, setTokens] = useState<string[]>([])
   const [messageType, setMessageType] = useState<MessageType>('notification')
   const [notificationTitle, setNotificationTitle] = useState('')
   const [notificationBody, setNotificationBody] = useState('')
@@ -56,8 +52,6 @@ export default function App() {
     setData(preset.data ?? {})
     setResult(null)
   }
-
-  const tokens = parseTokens(tokensText)
 
   const canSend =
     !!serviceAccountPath &&
@@ -95,7 +89,7 @@ export default function App() {
         error={serviceAccountError}
         onLoad={handleLoadServiceAccount}
       />
-      <TokenInput value={tokensText} onChange={setTokensText} />
+      <TokenInput tokens={tokens} onChange={setTokens} />
       <MessageTypeSelector value={messageType} onChange={setMessageType} />
       {messageType === 'notification' && (
         <section className="panel">
