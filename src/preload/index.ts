@@ -1,22 +1,30 @@
-import { contextBridge } from 'electron'
-import { electronAPI } from '@electron-toolkit/preload'
+// src/preload/index.ts
+import { contextBridge, ipcRenderer } from 'electron'
+import { FcmPayload, Preset, ServiceAccountLoadResult, FcmSendResult } from '../shared/types'
 
-// Custom APIs for renderer
-const api = {}
+const api = {
+  openFile: (): Promise<string | null> =>
+    ipcRenderer.invoke('dialog:open-file'),
 
-// Use `contextBridge` APIs to expose Electron APIs to
-// renderer only if context isolation is enabled, otherwise
-// just add to the DOM global.
-if (process.contextIsolated) {
-  try {
-    contextBridge.exposeInMainWorld('electron', electronAPI)
-    contextBridge.exposeInMainWorld('api', api)
-  } catch (error) {
-    console.error(error)
-  }
-} else {
-  // @ts-ignore (define in dts)
-  window.electron = electronAPI
-  // @ts-ignore (define in dts)
-  window.api = api
+  loadServiceAccount: (filePath: string): Promise<ServiceAccountLoadResult> =>
+    ipcRenderer.invoke('service-account:load', filePath),
+
+  getSavedServiceAccountPath: (): Promise<string | null> =>
+    ipcRenderer.invoke('service-account:get-saved-path'),
+
+  sendFcm: (payload: FcmPayload): Promise<FcmSendResult> =>
+    ipcRenderer.invoke('fcm:send', payload),
+
+  listPresets: (): Promise<Preset[]> =>
+    ipcRenderer.invoke('preset:list'),
+
+  savePreset: (preset: Preset): Promise<{ success: boolean }> =>
+    ipcRenderer.invoke('preset:save', preset),
+
+  deletePreset: (name: string): Promise<{ success: boolean }> =>
+    ipcRenderer.invoke('preset:delete', name),
 }
+
+contextBridge.exposeInMainWorld('api', api)
+
+export type Api = typeof api
